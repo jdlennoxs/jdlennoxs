@@ -9,6 +9,7 @@ import LayoutWrapper from '@/components/LayoutWrapper'
 import { ClientReload } from '@/components/ClientReload'
 
 import PlausibleProvider from 'next-plausible'
+import { WebAudioContextProvider } from '@/components/WebAudioContext'
 
 const isDevelopment = process.env.NODE_ENV === 'development'
 
@@ -26,9 +27,11 @@ export default function App({ Component, pageProps }: AppProps) {
           src: 'https://analytics.jdlennoxs.com/js/plausible.js',
         }}
       >
-        <LayoutWrapper>
-          <Component {...pageProps} />
-        </LayoutWrapper>
+        <WebAudioContextProvider>
+          <LayoutWrapper>
+            <Component {...pageProps} />
+          </LayoutWrapper>
+        </WebAudioContextProvider>
       </PlausibleProvider>
     </ThemeProvider>
   )

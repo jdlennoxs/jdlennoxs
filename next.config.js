@@ -1,8 +1,9 @@
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
 })
+const withTM = require('next-transpile-modules')(['handtrackjs'])
 
-module.exports = withBundleAnalyzer({
+module.exports = withTM({
   images: {
     domains: ['jdlennoxs.com', 'jdlennoxs.vercel.app'],
     formats: ['image/webp'],
